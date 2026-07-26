@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>THULLU GANG // Get Your Badge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="stage">
+
+  <div class="brandbar">
+    <img id="brandLogo" src="assets/logo_clean.png" alt="Thullu Gang logo">
+    <div class="word">THULLU <span>GANG</span></div>
+  </div>
+
+  <div class="flame-progress" id="flameProgress">
+    <div class="flame-tick" data-step="1"></div>
+    <div class="flame-tick" data-step="2"></div>
+    <div class="flame-tick" data-step="3"></div>
+    <div class="flame-tick" data-step="4"></div>
+  </div>
+
+  <div class="card-wrap">
+    <div class="card" id="mainCard">
+
+      <!-- STEP 1: NAME -->
+      <div class="step active" data-step="1">
+        <div class="eyebrow">Step 01 // Identity</div>
+        <h1 class="headline">Aye, what do we <span class="hl">call you</span>?</h1>
+        <p class="subtext">Your gang name goes on the badge. Make it count.</p>
+        <div class="field">
+          <label class="field-label">Full name</label>
+          <input type="text" id="inputName" placeholder="e.g. Rakesh 'The Blaze' Kumar" maxlength="40" autocomplete="off">
+          <div class="err-msg" id="errName"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="next1">Next →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: PHOTO -->
+      <div class="step" data-step="2">
+        <div class="eyebrow">Step 02 // Mugshot</div>
+        <h1 class="headline">Show us that <span class="hl">face</span></h1>
+        <p class="subtext">Upload a photo for your badge. This is going on record.</p>
+
+        <div class="field" id="dropZoneWrap">
+          <div class="photo-drop" id="photoDrop">
+            <input type="file" id="photoInput" accept="image/*">
+            <span class="icon">📸</span>
+            <div class="txt">Tap to upload, or drag a photo here<br><b>JPG / PNG</b></div>
+          </div>
+        </div>
+
+        <div class="photo-preview-wrap" id="previewWrap" style="display:none;">
+          <div>
+            <img class="photo-preview" id="previewImg" alt="Your photo">
+            <div class="photo-actions"><button id="changePhoto">Change photo</button></div>
+          </div>
+        </div>
+
+        <div class="err-msg" id="errPhoto"></div>
+
+        <div class="btn-row">
+          <button class="btn btn-ghost" id="back2">← Back</button>
+          <button class="btn btn-primary" id="next2" disabled>Next →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: SKILL + CARTOON + HEIGHT -->
+      <div class="step" data-step="3">
+        <div class="eyebrow">Step 03 // Gang Stats</div>
+        <h1 class="headline">Tell us your <span class="hl">powers</span></h1>
+        <p class="subtext">Every gang member's got a specialty.</p>
+
+        <div class="field">
+          <label class="field-label">Your skill</label>
+          <input type="text" id="inputSkill" placeholder="e.g. Overthinking at 3am" maxlength="35">
+          <div class="chip-row" id="skillChips"></div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Favorite cartoon character</label>
+          <input type="text" id="inputCartoon" placeholder="e.g. Shinchan" maxlength="30">
+          <div class="chip-row" id="cartoonChips"></div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Height</label>
+          <div class="height-row">
+            <input type="text" id="inputHeight" placeholder="e.g. 5'8&quot; or 172cm" maxlength="12">
+          </div>
+        </div>
+
+        <div class="err-msg" id="errStats"></div>
+
+        <div class="btn-row">
+          <button class="btn btn-ghost" id="back3">← Back</button>
+          <button class="btn btn-primary" id="next3">Next →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: REVIEW -->
+      <div class="step" data-step="4">
+        <div class="eyebrow">Step 04 // Final Check</div>
+        <h1 class="headline">Confirm your <span class="hl">file</span></h1>
+        <p class="subtext">This is what goes into the system. No takebacks after this.</p>
+
+        <div id="reviewBox" class="review-box"></div>
+
+        <div class="btn-row">
+          <button class="btn btn-ghost" id="back4">← Back</button>
+          <button class="btn btn-primary" id="genBadge">Generate Badge 🔥</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- REVEAL / LOADING -->
+    <div class="card reveal-stage" id="revealStage" style="display:none;">
+      <img class="brew-logo" id="brewLogo" src="assets/logo_transparent.png" alt="">
+      <div class="brew-text" id="brewText">STAMPING YOUR FILE...</div>
+      <div class="brew-bar"><div class="brew-bar-fill" id="brewFill"></div></div>
+    </div>
+
+    <!-- BADGE RESULT -->
+    <div class="badge-stage" id="badgeStage">
+      <canvas id="badgeCanvas" width="760" height="1080"></canvas>
+      <div class="badge-caption">Welcome to the <span class="hl">gang.</span></div>
+      <div class="badge-sub">Your badge is locked in. Show it off.</div>
+      <div class="final-actions">
+        <button class="btn btn-ghost" id="startOver">Start Over</button>
+        <button class="btn btn-primary" id="downloadBadge">Download PNG ⬇</button>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="credit">THULLU GANG BADGE SYSTEM // NO REFUNDS</footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
+
